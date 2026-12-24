@@ -20,7 +20,9 @@
   }
   // copy a line, jump to a group
   document.addEventListener('click', async e => {
-    const c = e.target.closest('[data-copy]'), j = e.target.closest('[data-to]');
+    const c = e.target.closest('[data-copy]'), j = e.target.closest('[data-to]'), a = e.target.closest('[data-at-id]');
+    if (a) a.closest('.post').querySelector('#' + a.dataset.atId).scrollIntoView();
+    if (!e.target.closest('.menu')) for (const m of all('.menu[open]')) m.open = false;
     if (j) document.querySelector('[data-at=' + j.dataset.to + ']').scrollIntoView();
     if (c) { const was = c.dataset.was ||= c.textContent, hi = /[\u0900-\u097f]/.test(was), s = c.parentNode.querySelector('span');
       try { await navigator.clipboard.writeText(s.textContent); c.textContent = hi ? 'कॉपी हो गया' : 'Copied'; }
